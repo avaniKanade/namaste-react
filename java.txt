@@ -1,0 +1,28 @@
+@Override
+public String toString() {
+    StringBuilder result = new StringBuilder();
+
+    // Folder header
+    result.append("[").append(getName()).append("]").append("\n");
+
+    for (FileItem item : contents) {
+
+        if (item instanceof Folder) {
+            Folder folder = (Folder) item;
+
+            // Mark inner folders
+            folder.setInnerFolder(true);
+
+            // Inner folder itself should have only "--"
+            result.append(" -- ").append(folder.toString());
+        } else {
+            // Files:
+            // If inside an inner folder → use "----"
+            // Else → use "--"
+            String prefix = isInnerFolder ? " ---- " : " -- ";
+            result.append(prefix).append(item.toString()).append("\n");
+        }
+    }
+
+    return result.toString();
+}
